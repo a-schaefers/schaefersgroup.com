@@ -36,6 +36,9 @@ li a { font-size: 1.1rem; font-weight: 600; }
 li a::after { content: "\2197" / ""; display: inline-block; margin-left: .25rem; font-size: .8em; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .75rem 0 0; }
 .links a { font-size: 1rem; font-weight: 500; }
+.under { display: block; margin-top: .75rem; }
+.under li { border: 0; padding: .2rem 0; }
+.under b { font-size: 1rem; font-weight: 500; }
 li br { display: block; margin-bottom: .25rem; content: ""; }
 
 footer { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 2.5rem; padding: 3rem max(2rem, 50vw - 24rem) 3.5rem; background: #F9F9F9; color: var(--dust); }
