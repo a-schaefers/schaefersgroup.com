@@ -1,18 +1,18 @@
 /* The type, colors and measures are adamschaefers.com's (its src/site.css). */
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400 900; font-display: swap; src: url("/fonts/HankenGrotesk.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: italic; font-weight: 400 900; font-display: swap; src: url("/fonts/HankenGrotesk-Italic.woff2") format("woff2"); }
 @font-face { font-family: "Belleza"; font-weight: 400; font-display: swap; src: url("/fonts/Belleza.woff2") format("woff2"); }
 
 :root {
   --sand: #000000;
   --dust: #6B6B6B;
   --ridge: #E5E2DC;
-  --band: #F9F9F9;
   --turq: #2B6774;
   --surf: #1D4A54;
 }
 
 html { background: #FFFFFF; color: var(--sand); font-size: 112.5%; -webkit-text-size-adjust: 100%; }
-body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; font: 400 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; font: 400 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 ::selection { background: rgb(107 107 107 / .35); color: var(--sand); }
 a { color: var(--turq); text-decoration: underline 1px rgb(43 103 116 / .4); text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
 a:hover { color: var(--surf); text-decoration-color: currentColor; }
@@ -20,32 +20,29 @@ a:hover { color: var(--surf); text-decoration-color: currentColor; }
 
 header, main { box-sizing: border-box; width: 100%; max-width: 52rem; margin: 0 auto; padding: 0 2rem; }
 header { padding-top: 1.5rem; }
-main { flex: 1; padding-top: 4rem; padding-bottom: 5rem; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 2.5rem; padding-top: 1rem; padding-bottom: 5rem; }
 
 h1 { margin: 0; font: 400 2.75rem/1 "Belleza", "Hanken Grotesk", sans-serif; white-space: nowrap; -webkit-text-stroke: .025em currentColor; }
-h2 { margin: 0 0 1rem; font: 400 2.6rem/1.1 "Belleza", "Hanken Grotesk", sans-serif; text-wrap: balance; }
-.place { margin: 0; font-size: 1.125rem; line-height: 1.6; color: var(--dust); }
+.place { grid-column: 1 / -1; margin: 0; font-size: 1.125rem; line-height: 1.6; color: var(--dust); }
 
-ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; margin: 4rem 0 0; padding: 0; list-style: none; color: var(--dust); }
+section { grid-column: 1 / -1; }
+section.half { grid-column: auto; }
+h2 { margin: 0 0 1.5rem; font-size: 1.55rem; line-height: 1.25; font-weight: 500; font-style: italic; color: var(--turq); }
+ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; margin: 0; padding: 0; list-style: none; color: var(--dust); }
+.half ul { grid-template-columns: 1fr; }
 li { border-top: 1px solid var(--ridge); padding: 1.25rem 0 1.5rem; }
 li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-li a, li b { font-size: 1.1rem; font-weight: 600; }
-li b { color: var(--sand); }
-li a::after { content: "\2197" / ""; display: inline-block; margin-left: .25rem; font-size: .8em; }
+li b { font-size: 1.1rem; font-weight: 600; color: var(--sand); }
+li a { font-weight: 500; }
+li a::after { content: "\2197" / ""; display: inline-block; margin-left: .25rem; font-size: .85em; }
 li br { display: block; margin-bottom: .25rem; content: ""; }
-
-footer { padding: 3rem 2rem; background: var(--band); text-align: center; font-size: .85rem; color: var(--dust); }
-footer a { color: var(--dust); }
-footer a:hover { color: var(--turq); }
 
 @media (max-width: 56rem) {
   html { font-size: 106.25%; }
   header, main { padding-inline: 1.25rem; }
   header { padding-top: 1.25rem; }
-  main { padding-top: 3rem; padding-bottom: 4rem; }
+  main { row-gap: 3rem; padding-bottom: 4rem; }
   h1 { font-size: 2.1rem; }
-  h2 { font-size: 2.2rem; }
-  ul { margin-top: 3rem; }
 }
-@media (max-width: 40rem) { ul { grid-template-columns: 1fr; } }
+@media (max-width: 40rem) { main, ul { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { a { transition: none; } }
