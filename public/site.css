@@ -20,14 +20,11 @@ a:hover { color: var(--surf); text-decoration-color: currentColor; }
 
 header, main { box-sizing: border-box; width: 100%; max-width: 52rem; margin: 0 auto; padding: 0 2rem; }
 header { padding-top: 1.5rem; }
-main { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 2.5rem; padding-top: 4rem; padding-bottom: 5rem; }
+main { display: grid; gap: 4rem; padding-top: 4rem; padding-bottom: 5rem; }
 
 h1 { margin: 0; font: 400 2.75rem/1 "Belleza", "Hanken Grotesk", sans-serif; white-space: nowrap; -webkit-text-stroke: .025em currentColor; }
-section { grid-column: 1 / -1; }
-section.half { grid-column: auto; }
 h2 { margin: 0 0 1.5rem; font-size: 1.55rem; line-height: 1.25; font-weight: 500; font-style: italic; color: var(--turq); }
 ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; margin: 0; padding: 0; list-style: none; color: var(--dust); }
-.half ul { grid-template-columns: 1fr; }
 li { border-top: 1px solid var(--ridge); padding: 1.25rem 0 1.5rem; }
 li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 li b { font-size: 1.1rem; font-weight: 600; color: var(--sand); }
@@ -42,5 +39,5 @@ li br { display: block; margin-bottom: .25rem; content: ""; }
   main { row-gap: 3rem; padding-top: 3rem; padding-bottom: 4rem; }
   h1 { font-size: 2.1rem; }
 }
-@media (max-width: 40rem) { main, ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { ul { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { a { transition: none; } }
