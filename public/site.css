@@ -37,7 +37,7 @@ li br { display: block; margin-bottom: .25rem; content: ""; }
   header, main { padding-inline: 1.25rem; }
   header { padding-top: 1.25rem; }
   main { row-gap: 3rem; padding-top: 3rem; padding-bottom: 4rem; }
-  h1 { font-size: min(2.1rem, 7.8vw); }
+  h1 { font-size: 2.1rem; }
 }
 @media (max-width: 40rem) { ul { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { a { transition: none; } }
